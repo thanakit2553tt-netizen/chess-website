@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>คู่มือหมากรุกสากล</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Noto+Sans+Thai:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --board-dark:#2e2018;
+    --board-light:#3c2c20;
+    --ivory:#efe6d6;
+    --gold:#c9a25b;
+    --gold-soft:#8a6f3f;
+    --line:rgba(239,230,214,0.12);
+  }
+
+  *{box-sizing:border-box; margin:0; padding:0;}
+
+  body{
+    background:var(--board-dark);
+    color:var(--ivory);
+    font-family:'Noto Sans Thai', sans-serif;
+    line-height:1.7;
+  }
+
+  h1,h2,h3,.glyph{
+    font-family:'Cormorant Garamond', serif;
+  }
+
+  a{color:var(--gold); text-decoration:none;}
+
+  .wrap{max-width:1000px; margin:0 auto; padding:0 24px;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    padding:90px 24px 70px;
+    text-align:center;
+    border-bottom:1px solid var(--line);
+    overflow:hidden;
+  }
+  .hero::before{
+    content:"";
+    position:absolute; inset:0;
+    background:
+      repeating-linear-gradient(90deg, var(--board-light) 0 64px, transparent 64px 128px),
+      repeating-linear-gradient(0deg, var(--board-light) 0 64px, transparent 64px 128px);
+    background-blend-mode: overlay;
+    opacity:.35;
+    mix-blend-mode:overlay;
+  }
+  .hero-content{position:relative; z-index:1;}
+  .hero .glyph-king{
+    font-size:120px;
+    line-height:1;
+    color:var(--gold);
+    text-shadow:0 0 40px rgba(201,162,91,.35);
+    display:block;
+    margin-bottom:10px;
+    animation: drop 1.1s ease-out;
+  }
+  @keyframes drop{
+    from{ transform:translateY(-40px) scale(.8); opacity:0;}
+    to{ transform:translateY(0) scale(1); opacity:1;}
+  }
+  .hero h1{
+    font-size:clamp(34px,6vw,58px);
+    font-weight:700;
+    letter-spacing:.5px;
+    margin-bottom:14px;
+  }
+  .hero p{
+    max-width:560px;
+    margin:0 auto;
+    color:#cfc4b2;
+    font-size:17px;
+  }
+  .eyebrow{
+    display:inline-block;
+    font-size:13px;
+    letter-spacing:3px;
+    text-transform:uppercase;
+    color:var(--gold);
+    border:1px solid var(--gold-soft);
+    padding:5px 14px;
+    border-radius:999px;
+    margin-bottom:22px;
+  }
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:sticky; top:0; z-index:10;
+    background:rgba(46,32,24,.92);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  nav .wrap{
+    display:flex; align-items:center; justify-content:space-between;
+    padding:14px 24px;
+    flex-wrap:wrap; gap:10px;
+  }
+  nav .brand{font-family:'Cormorant Garamond',serif; font-size:20px; font-weight:700; color:var(--gold);}
+  nav .links{display:flex; gap:18px; flex-wrap:wrap;}
+  nav .links a{font-size:14px; color:#cfc4b2;}
+  nav .links a:hover{color:var(--gold);}
+
+  /* ---------- SECTION GENERIC ---------- */
+  section{padding:64px 24px;}
+  .section-head{margin-bottom:34px; text-align:center;}
+  .section-head h2{font-size:clamp(26px,4vw,38px); font-weight:700; margin-bottom:8px;}
+  .section-head p{color:#a99c89; max-width:600px; margin:0 auto;}
+
+  /* ---------- PIECES GRID ---------- */
+  .pieces-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(230px,1fr));
+    gap:20px;
+  }
+  .piece-card{
+    background:#3a2a1f;
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:22px;
+    transition:transform .25s, border-color .25s;
+  }
+  .piece-card:hover{
+    transform:translateY(-4px);
+    border-color:var(--gold-soft);
+  }
+  .piece-top{display:flex; align-items:center; gap:14px; margin-bottom:10px;}
+  .piece-top .glyph{font-size:48px; color:var(--ivory); line-height:1;}
+  .piece-top .meta h3{font-size:20px; font-weight:700; margin-bottom:2px;}
+  .piece-top .meta span{font-size:12px; letter-spacing:2px; color:var(--gold); text-transform:uppercase;}
+  .piece-card p{font-size:14.5px; color:#cfc4b2;}
+  .piece-card .value{
+    margin-top:12px; font-size:12px; color:#a99c89;
+    border-top:1px dashed var(--line); padding-top:10px;
+  }
+  .piece-card .value b{color:var(--gold);}
+
+  /* ---------- MINI BOARD DIAGRAMS ---------- */
+  .diagram{
+    display:grid;
+    grid-template-columns:repeat(5,1fr);
+    width:140px; aspect-ratio:1/1;
+    margin:12px 0;
+    border:1px solid var(--line);
+  }
+  .diagram .sq{
+    display:flex; align-items:center; justify-content:center;
+    font-size:14px;
+  }
+  .diagram .sq:nth-child(odd){background:var(--board-dark);}
+  .diagram .sq:nth-child(even){background:var(--board-light);}
+  .diagram .sq.center{ color:var(--ivory); font-size:20px; }
+  .diagram .sq.move{ color:var(--gold); font-weight:700; }
+
+  /* ---------- RULES ---------- */
+  .rules-list{display:flex; flex-direction:column; gap:18px;}
+  .rule-item{
+    display:grid;
+    grid-template-columns:56px 1fr;
+    gap:18px;
+    padding:18px 0;
+    border-bottom:1px solid var(--line);
+  }
+  .rule-item:last-child{border-bottom:none;}
+  .rule-num{
+    font-family:'Cormorant Garamond', serif;
+    font-size:32px; font-weight:700; color:var(--gold-soft);
+  }
+  .rule-item h3{font-size:18px; margin-bottom:6px;}
+  .rule-item p{color:#cfc4b2; font-size:14.5px;}
+
+  /* ---------- OPENING PRINCIPLES ---------- */
+  .principle-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit, minmax(220px,1fr));
+    gap:18px;
+  }
+  .principle{
+    background:#3a2a1f; border:1px solid var(--line); border-radius:10px; padding:20px;
+  }
+  .principle .icon{font-size:28px; color:var(--gold); margin-bottom:8px; display:block;}
+  .principle h3{font-size:16px; margin-bottom:6px;}
+  .principle p{font-size:14px; color:#cfc4b2;}
+
+  footer{
+    text-align:center; padding:40px 24px; color:#8a7c69; font-size:13px;
+    border-top:1px solid var(--line);
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    .hero .glyph-king{ animation:none; }
+    .piece-card{ transition:none; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="brand">♚ คู่มือหมากรุกสากล</div>
+    <div class="links">
+      <a href="#pieces">ตัวหมาก</a>
+      <a href="#rules">วิธีเล่น</a>
+      <a href="#openings">เริ่มเกม</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="hero-content">
+    <span class="eyebrow">เริ่มต้นจากศูนย์</span>
+    <span class="glyph-king">♚</span>
+    <h1>รู้จักหมากรุกสากล</h1>
+    <p>เรียนรู้หน้าที่ของหมากแต่ละตัว กฎการเดินพื้นฐาน และแนวคิดเริ่มต้นเกม
+       เพื่อเริ่มเล่นหมากรุกสากลได้อย่างมั่นใจ</p>
+  </div>
+</header>
+
+<!-- ================= PIECES ================= -->
+<section id="pieces">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>ตัวหมากทั้ง 6 ชนิด</h2>
+      <p>กระดานหนึ่งฝั่งมีหมาก 16 ตัว แบ่งเป็น 6 ชนิด แต่ละชนิดเดินไม้ต่างกัน</p>
+    </div>
+
+    <div class="pieces-grid">
+
+      <!-- KING -->
+      <div class="piece-card">
+        <div class="piece-top">
+          <span class="glyph">♔</span>
+          <div class="meta"><h3>คิง (King)</h3><span>หัวใจของทีม</span></div>
+        </div>
+        <p>เดินได้ครั้งละ 1 ช่องในทุกทิศทาง (แนวตรง แนวนอน แนวทแยง) เป็นหมากที่ห้ามถูกจับ
+           หากถูก "รุกฆาต" (Checkmate) เกมจะจบลงทันที</p>
+        <div class="diagram">
+          <div class="sq"></div><div class="sq"></div><div class="sq move"></div><div class="sq"></div><div class="sq"></div>
+          <div class="sq"></div><div class="sq move">•</div><div class="sq move">•</div><div class="sq move">•</div><div class="sq"></div>
+          <div class="sq move"></div><div class="sq move">•</div><div class="sq center">♔</div><div class="sq move">•</div><div class="sq move"></div>
+          <div class="sq"></div><div class="sq move">•</div><div class="sq move">•</div><div class="sq move">•</div><div class="sq"></div>
+          <div class="sq"></div><div class="sq"></div><div class="sq move"></div><div class="sq"></div><div class="sq"></div>
+        </div>
+        <div class="value">มูลค่า: <b>ไม่มีค่า (ห้ามเสีย)</b> · มี 1 ตัว</div>
+      </div>
+
+      <!-- QUEEN -->
+      <div class="piece-card">
+        <div class="piece-top">
+          <span class="glyph">♕</span>
+          <div class="meta"><h3>ควีน (Queen)</h3><span>ทรงพลังที่สุด</span></div>
+        </div>
+        <p>เดินได้ไกลสุดกระดานในทุกทิศทาง ทั้งแนวตรง แนวนอน และแนวทแยง
+           รวมความสามารถของเรือและบิชอปไว้ในตัวเดียว</p>
+        <div class="diagram">
+          <div class="sq move">•</div><div class="sq"></div><div class="sq move">•</div><div class="sq"></div><div class="sq move">•</div>
+          <div class="sq"></div><div class="sq move">•</div><div class="sq move">•</div><div class="sq move">•</div><div class="sq"></div>
+          <div class="sq move">•</div><div class="sq move">•</div><div class="sq center">♕</div><div class="sq move">•</div><div class="sq move">•</div>
+          <div class="sq"></div><div class="sq move">•</div><div class="sq move">•</div><div class="sq move">•</div><div class="sq"></div>
+          <div class="sq move">•</div><div class="sq"></div><div class="sq move">•</div><div class="sq"></div><div class="sq move">•</div>
+        </div>
+        <div class="value">มูลค่า: <b>9 แต้ม</b> · มี 1 ตัว</div>
+      </div>
+
+      <!-- ROOK -->
+      <div class="piece-card">
+        <div class="piece-top">
+          <span class="glyph">♖</span>
+          <div class="meta"><h3>เรือ (Rook)</h3><span>หอคอยพลังเส้นตรง</span></div>
+        </div>
+        <p>เดินได้ไกลสุดกระดานเฉพาะแนวตรงและแนวนอนเท่านั้น ห้ามเดินทแยง
+           ใช้ร่วมกับคิงในการ "คาสเซิล" (Castling) เพื่อป้องกันคิง</p>
+        <div class="diagram">
+          <div class="sq"></div><div class="sq"></div><div class="sq move">•</div><div class="sq"></div><div class="sq"></div>
+          <div class="sq"></div><div class="sq"></div><div class="sq move">•</div><div class="sq"></div><div class="sq"></div>
+          <div class="sq move">•</div><div class="sq move">•</div><div class="sq center">♖</div><div class="sq move">•</div><div class="sq move">•</div>
+          <div class="sq"></div><div class="sq"></div><div class="sq move">•</div><div class="sq"></div><div class="sq"></div>
+          <div class="sq"></div><div class="sq"></div><div class="sq move">•</div><div class="sq"></div><div class="sq"></div>
+        </div>
+        <div class="value">มูลค่า: <b>5 แต้ม</b> · มี 2 ตัว</div>
+      </div>
+
+      <!-- BISHOP -->
+      <div class="piece-card">
+        <div class="piece-top">
+          <span class="glyph">♗</span>
+          <div class="meta"><h3>บิชอป (Bishop)</h3><span>นักธนูแนวทแยง</span></div>
+        </div>
+        <p>เดินได้ไกลสุดกระดานเฉพาะแนวทแยงเท่านั้น แต่ละตัวจะอยู่บนสีช่องเดิมตลอดเกม
+           ตัวหนึ่งวิ่งบนช่องขาว อีกตัววิ่งบนช่องดำ</p>
+        <div class="diagram">
+          <div class="sq move">•</div><div class="sq"></div><div class="sq"></div><div class="sq"></div><div class="sq move">•</div>
+          <div class="sq"></div><div class="sq move">•</div><div class="sq"></div><div class="sq move">•</div><div class="sq"></div>
+          <div class="sq"></div><div class="sq"></div><div class="sq center">♗</div><div class="sq"></div><div class="sq"></div>
+          <div class="sq"></div><div class="sq move">•</div><div class="sq"></div><div class="sq move">•</div><div class="sq"></div>
+          <div class="sq move">•</div><div class="sq"></div><div class="sq"></div><div class="sq"></div><div class="sq move">•</div>
+        </div>
+        <div class="value">มูลค่า: <b>3 แต้ม</b> · มี 2 ตัว</div>
+      </div>
+
+      <!-- KNIGHT -->
+      <div class="piece-card">
+        <div class="piece-top">
+          <span class="glyph">♘</span>
+          <div class="meta"><h3>อัศวิน (Knight)</h3><span>เดินเป็นรูปตัวแอล</span></div>
+        </div>
+        <p>เดินเป็นรูปตัวแอล (L) คือ 2 ช่องในแนวหนึ่ง แล้วเลี้ยว 1 ช่องในแนวตั้งฉาก
+           เป็นหมากชนิดเดียวที่สามารถ "กระโดด" ข้ามหมากตัวอื่นได้</p>
+        <div class="diagram">
+          <div class="sq"></div><div class="sq move">•</div><div class="sq"></div><div class="sq move">•</div><div class="sq"></div>
+          <div class="sq move">•</div><div class="sq"></div><div class="sq"></div><div class="sq"></div><div class="sq move">•</div>
+          <div class="sq"></div><div class="sq"></div><div class="sq center">♘</div><div class="sq"></div><div class="sq"></div>
+          <div class="sq move">•</div><div class="sq"></div><div class="sq"></div><div class="sq"></div><div class="sq move">•</div>
+          <div class="sq"></div><div class="sq move">•</div><div class="sq"></div><div class="sq move">•</div><div class="sq"></div>
+        </div>
+        <div class="value">มูลค่า: <b>3 แต้ม</b> · มี 2 ตัว</div>
+      </div>
+
+      <!-- PAWN -->
+      <div class="piece-card">
+        <div class="piece-top">
+          <span class="glyph">♙</span>
+          <div class="meta"><h3>เบี้ย (Pawn)</h3><span>กำลังพลแนวหน้า</span></div>
+        </div>
+        <p>เดินตรงไปข้างหน้าครั้งละ 1 ช่อง (ครั้งแรกเดิน 2 ช่องได้)
+           แต่จะ "กิน" หมากฝ่ายตรงข้ามได้เฉพาะแนวทแยงด้านหน้าเท่านั้น
+           เมื่อเดินถึงสุดกระดานจะเลื่อนขั้นเป็นหมากอื่นได้ (ยกเว้นคิง)</p>
+        <div class="diagram">
+          <div class="sq"></div><div class="sq move"></div><div class="sq"></div><div class="sq move"></div><div class="sq"></div>
+          <div class="sq"></div><div class="sq">•</div><div class="sq move"></div><div class="sq">•</div><div class="sq"></div>
+          <div class="sq"></div><div class="sq"></div><div class="sq center">♙</div><div class="sq"></div><div class="sq"></div>
+          <div class="sq"></div><div class="sq"></div><div class="sq"></div><div class="sq"></div><div class="sq"></div>
+          <div class="sq"></div><div class="sq"></div><div class="sq"></div><div class="sq"></div><div class="sq"></div>
+        </div>
+        <div class="value">มูลค่า: <b>1 แต้ม</b> · มี 8 ตัว</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ================= RULES ================= -->
+<section id="rules" style="background:#241a13;">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>วิธีเล่นเบื้องต้น</h2>
+      <p>กฎพื้นฐานที่ผู้เล่นทุกคนควรรู้ก่อนเริ่มเกมแรก</p>
+    </div>
+
+    <div class="rules-list">
+      <div class="rule-item">
+        <div class="rule-num">01</div>
+        <div>
+          <h3>เป้าหมายของเกม</h3>
+          <p>ผลัดกันเดินหมากฝ่ายละ 1 ตา โดยฝ่ายขาวเดินก่อนเสมอ เป้าหมายคือ "รุกฆาต" คิงของฝ่ายตรงข้าม
+             คือทำให้คิงถูกโจมตีและไม่มีช่องหลบหนีหรือป้องกันได้</p>
+        </div>
+      </div>
+
+      <div class="rule-item">
+        <div class="rule-num">02</div>
+        <div>
+          <h3>การกินหมาก</h3>
+          <p>เมื่อหมากของเราเดินไปลงในช่องที่มีหมากฝ่ายตรงข้ามอยู่ (ตามทิศทางที่หมากนั้นเดินได้)
+             หมากฝ่ายตรงข้ามจะถูกนำออกจากกระดาน ยกเว้นเบี้ยที่กินในแนวทแยงเท่านั้น</p>
+        </div>
+      </div>
+
+      <div class="rule-item">
+        <div class="rule-num">03</div>
+        <div>
+          <h3>การรุก (Check)</h3>
+          <p>หากคิงของฝ่ายใดถูกหมากฝ่ายตรงข้ามโจมตีอยู่ ถือว่าถูก "รุก" ผู้เล่นต้องแก้ไขสถานการณ์
+             ในตาของตนเอง เช่น เคลื่อนคิงหนี บังด้วยหมากอื่น หรือกินหมากที่รุกอยู่</p>
+        </div>
+      </div>
+
+      <div class="rule-item">
+        <div class="rule-num">04</div>
+        <div>
+          <h3>การคาสเซิล (Castling)</h3>
+          <p>หากคิงและเรือยังไม่เคยเดินมาก่อน และไม่มีหมากใดอยู่ระหว่างกัน สามารถ "คาสเซิล"
+             ได้ คือคิงเดินเข้าหาเรือ 2 ช่อง แล้วเรือข้ามไปอยู่ข้างคิง เป็นการป้องกันคิงและนำเรือออกมาใช้งาน</p>
+        </div>
+      </div>
+
+      <div class="rule-item">
+        <div class="rule-num">05</div>
+        <div>
+          <h3>การจบเกมแบบเสมอ (Draw)</h3>
+          <p>เกมจบลงด้วยผลเสมอได้หลายกรณี เช่น "อับ" (Stalemate) คือผู้เล่นไม่มีหมากใดเดินได้
+             แต่คิงไม่ถูกรุก หรือการตกลงเสมอกันของทั้งสองฝ่าย หรือเกิดสถานการณ์ซ้ำเดิม 3 ครั้ง</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= OPENING PRINCIPLES ================= -->
+<section id="openings">
+  <div class="wrap">
+    <div class="section-head">
+      <h2>หลักการเริ่มเกมเบื้องต้น</h2>
+      <p>แนวคิดง่าย ๆ ที่ช่วยให้ 10 ตาแรกของเกมแข็งแกร่งขึ้น</p>
+    </div>
+
+    <div class="principle-grid">
+      <div class="principle">
+        <span class="icon">♟</span>
+        <h3>ควบคุมตรงกลางกระดาน</h3>
+        <p>เปิดเกมด้วยการเดินเบี้ยกลาง (เช่น e4 หรือ d4) เพื่อควบคุมพื้นที่ตรงกลาง
+           ซึ่งเป็นจุดที่หมากทุกตัวเคลื่อนที่ได้สะดวกที่สุด</p>
+      </div>
+      <div class="principle">
+        <span class="icon">♞</span>
+        <h3>นำหมากออกมาเร็ว</h3>
+        <p>พัฒนาอัศวินและบิชอปออกจากแถวหลังให้เร็วที่สุด เพื่อให้หมากมีบทบาทในเกม
+           ก่อนที่จะเคลื่อนหมากตัวเดียวซ้ำหลายครั้ง</p>
+      </div>
+      <div class="principle">
+        <span class="icon">♚</span>
+        <h3>คาสเซิลเพื่อความปลอดภัย</h3>
+        <p>นำคิงไปอยู่ในตำแหน่งปลอดภัยด้วยการคาสเซิลโดยเร็ว ก่อนที่ฝ่ายตรงข้าม
+           จะเปิดแนวโจมตีตรงกลางกระดาน</p>
+      </div>
+      <div class="principle">
+        <span class="icon">♛</span>
+        <h3>อย่าเสี่ยงควีนเร็วเกินไป</h3>
+        <p>หลีกเลี่ยงการนำควีนออกมาเร็วเกินไป เพราะอาจถูกหมากเล็ก ๆ ของฝ่ายตรงข้าม
+           ไล่จับและเสียเทมโป (เวลา) ในการพัฒนาหมาก</p>
+      </div>
+      <div class="principle">
+        <span class="icon">♜</span>
+        <h3>เชื่อมเรือเข้าด้วยกัน</h3>
+        <p>เมื่อพัฒนาหมากตัวเล็กออกหมดแล้ว ให้เรือทั้งสองตัวอยู่ในแนวเดียวกัน
+           เพื่อสนับสนุนกันและพร้อมใช้งานในช่วงกลางเกม</p>
+      </div>
+      <div class="principle">
+        <span class="icon">♝</span>
+        <h3>มองทุกการเดินให้รอบคอบ</h3>
+        <p>ก่อนเดินหมากทุกครั้ง ให้ตรวจสอบว่าฝ่ายตรงข้ามกำลังคุกคามอะไรอยู่
+           และการเดินของเราเปิดช่องให้ถูกโจมตีกลับหรือไม่</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  คู่มือหมากรุกสากลฉบับเริ่มต้น · จัดทำเพื่อการศึกษา
+</footer>
+
+</body>
+</html>
